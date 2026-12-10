@@ -1982,6 +1982,7 @@ type DocumentStatus string
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -2020,7 +2021,7 @@ type DocumentStatus string
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type ErrorObject struct {
@@ -3013,6 +3014,7 @@ type IdempotencyKey = string
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3051,7 +3053,7 @@ type IdempotencyKey = string
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type BadRequest = ErrorObject
@@ -3099,6 +3101,7 @@ type BadRequest = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3137,7 +3140,7 @@ type BadRequest = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type Forbidden = ErrorObject
@@ -3185,6 +3188,7 @@ type Forbidden = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3223,7 +3227,7 @@ type Forbidden = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type NotFound = ErrorObject
@@ -3271,6 +3275,7 @@ type NotFound = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3309,7 +3314,7 @@ type NotFound = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type PaymentRequired = ErrorObject
@@ -3357,6 +3362,7 @@ type PaymentRequired = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3395,7 +3401,7 @@ type PaymentRequired = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type RateLimited = ErrorObject
@@ -3443,6 +3449,7 @@ type RateLimited = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3481,7 +3488,7 @@ type RateLimited = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type Unauthenticated = ErrorObject
@@ -3529,6 +3536,7 @@ type Unauthenticated = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3567,7 +3575,7 @@ type Unauthenticated = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type Unauthorized = ErrorObject
@@ -11971,6 +11979,8 @@ type UploadKycDocumentResp struct {
 	JSON400 *ErrorObject
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorObject
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *ErrorObject
 	// JSON409 the response for an HTTP 409 `application/json` response
@@ -11994,6 +12004,11 @@ func (r UploadKycDocumentResp) GetJSON400() *ErrorObject {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r UploadKycDocumentResp) GetJSON401() *Unauthenticated {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UploadKycDocumentResp) GetJSON403() *ErrorObject {
+	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
@@ -12054,6 +12069,8 @@ type SubmitKycResp struct {
 	JSON400 *ErrorObject
 	// JSON401 the response for an HTTP 401 `application/json` response
 	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorObject
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *ErrorObject
 	// JSON422 the response for an HTTP 422 `application/json` response
@@ -12075,6 +12092,11 @@ func (r SubmitKycResp) GetJSON400() *ErrorObject {
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
 func (r SubmitKycResp) GetJSON401() *Unauthenticated {
 	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SubmitKycResp) GetJSON403() *ErrorObject {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -12289,6 +12311,8 @@ type SignupResp struct {
 	JSON201 *SignupResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ErrorObject
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorObject
 	// JSON409 the response for an HTTP 409 `application/json` response
 	JSON409 *ErrorObject
 	// JSON429 the response for an HTTP 429 `application/json` response
@@ -12305,6 +12329,11 @@ func (r SignupResp) GetJSON201() *SignupResponse {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r SignupResp) GetJSON400() *ErrorObject {
 	return r.JSON400
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SignupResp) GetJSON403() *ErrorObject {
+	return r.JSON403
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
@@ -16375,6 +16404,13 @@ func ParseUploadKycDocumentResp(rsp *http.Response) (*UploadKycDocumentResp, err
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorObject
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
 		var dest ErrorObject
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -16448,6 +16484,13 @@ func ParseSubmitKycResp(rsp *http.Response) (*SubmitKycResp, error) {
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorObject
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest ErrorObject
@@ -16684,6 +16727,13 @@ func ParseSignupResp(rsp *http.Response) (*SignupResp, error) {
 			return nil, err
 		}
 		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorObject
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
 		var dest ErrorObject
