@@ -1982,7 +1982,8 @@ type DocumentStatus string
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -2021,7 +2022,7 @@ type DocumentStatus string
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type ErrorObject struct {
@@ -3014,7 +3015,8 @@ type IdempotencyKey = string
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3053,7 +3055,7 @@ type IdempotencyKey = string
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type BadRequest = ErrorObject
@@ -3101,7 +3103,8 @@ type BadRequest = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3140,7 +3143,7 @@ type BadRequest = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type Forbidden = ErrorObject
@@ -3188,7 +3191,8 @@ type Forbidden = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3227,7 +3231,7 @@ type Forbidden = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type NotFound = ErrorObject
@@ -3275,7 +3279,8 @@ type NotFound = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3314,7 +3319,7 @@ type NotFound = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type PaymentRequired = ErrorObject
@@ -3362,7 +3367,8 @@ type PaymentRequired = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3401,7 +3407,7 @@ type PaymentRequired = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type RateLimited = ErrorObject
@@ -3449,7 +3455,8 @@ type RateLimited = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3488,7 +3495,7 @@ type RateLimited = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type Unauthenticated = ErrorObject
@@ -3536,7 +3543,8 @@ type Unauthenticated = ErrorObject
 // | authentication_error | `disabled_account` | 403 — account is disabled. |
 // | authorization_error | `not_a_member` | Caller is not a member of the specified company. |
 // | authorization_error | `insufficient_role` | Caller's role is too low for this operation. |
-// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`), company verification (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) or credit purchases (`POST /v1/billing/checkout`) at the moment. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `onboarding_paused` | 403 — the Onboarding pause is on: peppol.sh is not taking new signups (`POST /v1/signup`) or Workspace KYC (`POST /v1/kyc/documents`, `POST /v1/kyc/submit`) at the moment. A workspace whose KYC is `none` or `rejected` also cannot buy credits (`POST /v1/billing/checkout`) while it is on; a workspace with KYC `pending` or `approved` can. Do not retry; contact hello@peppol.sh. |
+// | authorization_error | `credit_purchases_paused` | 403 — the Credit purchase pause is on: no workspace can buy credits (`POST /v1/billing/checkout`) at the moment. Credits you already have still send documents. Do not retry; contact hello@peppol.sh. |
 // | validation_error | `invalid_country` | 400 — country is unknown or not Peppol-active. |
 // | validation_error | `kyc_missing_content` | 400 — KYC upload `content` is absent or empty. |
 // | validation_error | `kyc_invalid_encoding` | 400 — KYC upload `content` is not valid base64. |
@@ -3575,7 +3583,7 @@ type Unauthenticated = ErrorObject
 // | provider_error | `provider_validation_failed` | Upstream provider rejected the payload (see `details`). |
 // | provider_error | `smp_error` | SMP or DNS lookup failed. |
 // | rate_limit_error | `rate_limit_exceeded` | Too many requests. Wait for the `Retry-After` time, then retry. |
-// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`, unless the Onboarding pause is on (see `onboarding_paused`). |
+// | billing_error | `insufficient_credits` | Company does not have enough credits to send the document(s). Purchase more via `POST /v1/billing/checkout`. When this workspace cannot buy credits now, the message says why instead (see `credit_purchases_paused` and `onboarding_paused`). |
 // | billing_error | `sandbox_not_allowed` | Billing endpoints (e.g. `POST /v1/billing/checkout`) reject sandbox API keys. |
 // | internal_error | `internal_error` | Unexpected server error. Give us the `request_id` so that we can find it. |
 type Unauthorized = ErrorObject
